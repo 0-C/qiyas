@@ -36,6 +36,7 @@ Open http://localhost:5173. The dev script serves the API on port 8787 and Vite 
 | `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp Cloud API credentials. Unused while the provider is `mock`. |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, `TWILIO_SMS_FROM` | Twilio credentials. Unused while the provider is `mock`. |
 | `ALLOW_SEED` | Set to `false` to disable `POST /api/seed`. |
+| `SITE_PASSWORD` | Password for the whole deployed site (pages, files and `/api`, including customer tracking links). Checked by `netlify/edge-functions/lock.ts`; a correct password is remembered for 180 days. Changing it signs every browser out. Unset: the site stays locked. `/__lock` signs this browser out. |
 
 Do not commit real credentials. `.env` is gitignored.
 
