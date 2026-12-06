@@ -71,9 +71,18 @@ ${wrong ? "<p>Wrong password.</p>" : ""}</form></body></html>`;
   });
 }
 
+const OLD_HOST = "qiyas-771.netlify.app";
+const HOME_HOST = "qiyas.hemayakw.com";
+
 export async function handle(req: Request, password: string | undefined, next: () => Promise<Response>,
                              now = Math.floor(Date.now() / 1000)): Promise<Response> {
   const url = new URL(req.url);
+  // The old Netlify address sends everyone to the real one before anything else (path and query kept).
+  if (url.hostname === OLD_HOST) {
+    return new Response(null, {
+      status: 301, headers: { location: `https://${HOME_HOST}${url.pathname}${url.search}`, "cache-control": "no-store" },
+    });
+  }
   if (!password) {
     return new Response("This site is locked and its password is not set yet.", {
       status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
